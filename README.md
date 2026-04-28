@@ -1,40 +1,76 @@
 # novel-finder-skill
 
-面向男频网文场景的找书 skill。它不是下载器，`V1` 只做三件事：理解口味、联网核验、返回官方入口。
+一个面向男频网文读者的 Codex skill，用来找书、找类似作品、定位官方阅读入口。
 
-## 这是什么
+它的目标不是“列一堆热门书名”，而是把用户说不清的阅读口味翻译成可执行筛选条件，再返回少量、可解释、可核验的候选书。
 
-`novel-finder-skill` 用来处理 3 类核心请求：
+## 适合什么场景
 
-1. 按口味推荐网文  
-   例：`想看诡异修仙，压抑一点，别后宫，最好完结`
-2. 按参考书找类似作品  
-   例：`找类似《亏成首富从游戏开始》的书`
-3. 按书名定位官方入口  
-   例：`帮我找《道诡异仙》在哪看`
+你可以这样问：
 
-当前 `V1` 聚焦：
+```text
+用 $novel-finder-skill 帮我找男频诡异修仙，压抑一点，别后宫，最好完结
+```
+
+```text
+用 $novel-finder-skill 找类似《亏成首富从游戏开始》的书，最好有游戏行业、反套路、轻松吐槽感
+```
+
+```text
+用 $novel-finder-skill 帮我找《道诡异仙》在哪看
+```
+
+## 它会做什么
+
+- 理解你的题材、气质、节奏、雷点和平台偏好
+- 信息不够时，只追问 1 个关键问题
+- 默认推荐 5 本书
+- 优先核验起点和番茄官方入口
+- 给每本书补一句匹配理由和一个风险提示
+- 标记来源类型，例如官方可读、仅预览、不可用或受限
+
+## 默认输出
+
+推荐一本书时，通常会包含：
+
+- 书名
+- 作者
+- 平台
+- 连载或完结状态
+- 为什么适合你
+- 一个风险提示
+- 官方入口链接
+- route 类型
+
+## 当前范围
+
+V1 只承诺这几件事：
 
 - 男频网文
-- 起点 + 番茄
-- 5 本默认推荐
-- 官方入口优先
-- 来源 route 分类
+- 起点和番茄
+- 按口味推荐
+- 按参考作品找类似书
+- 按书名定位官方入口
+- 返回结构化 route 字段，方便以后扩展
 
-## 不做什么
+## 明确不做
 
-这版明确不做：
+- 不做盗版抓取
+- 不绕过付费或版权限制
+- 不承诺 TXT、EPUB 或全文下载
+- 不把预览页说成完整可读来源
+- 不承诺覆盖所有小说平台
+- 不做“只记得剧情、忘了书名”的复杂反查
 
-- 模糊剧情反查书名
-- 多平台大范围覆盖
-- 盗版抓取
-- 付费绕过
-- 内置下载器
-- 本地导入、清洗、EPUB 导出、个人书库
+## 安装方式
 
-这些能力被留在后续私有扩展路线里，不混进 `V1`。
+把这个仓库放到 Codex 的 skills 目录里，例如：
 
-## 目录结构
+```text
+$CODEX_HOME/skills/novel-finder-skill/
+```
+
+目录结构应保持这样：
 
 ```text
 novel-finder-skill/
@@ -50,67 +86,33 @@ novel-finder-skill/
     └── private-extension-roadmap.md
 ```
 
-## 核心行为
-
-- 用户信息够用时，直接推荐
-- 信息太少时，最多追问 1 个高价值问题
-- 推荐默认返回 5 本
-- 每本书包含：
-  - title
-  - author
-  - platform
-  - status
-  - why it matches
-  - one risk note
-  - official entry URL
-  - route type
-
-## Route 类型
-
-当前 skill 会把结果归进这些来源类型：
-
-- `official_reading`
-- `official_free_content`
-- `authorized_download`
-- `public_domain`
-- `user_owned_file`
-- `user_provided_allowed_url`
-- `partial_preview`
-- `unavailable`
-- `unsupported_restricted`
-
-其中 `V1` 真正承诺可直接返回的，是官方可读入口；其余类型主要用于说明边界和给后续扩展预留接口。
-
-## 手动测试示例
-
-显式调用时可以这样试：
+重新打开会话或重载 Codex 后，可以显式调用：
 
 ```text
-用 $novel-finder-skill 帮我找男频诡异修仙，压抑一点，别后宫，最好完结
+用 $novel-finder-skill 推荐几本类似《诡秘之主》的男频小说
 ```
 
-```text
-用 $novel-finder-skill 找类似《诡秘之主》的小说，但别太烧脑
-```
+## 文件说明
 
-```text
-用 $novel-finder-skill 帮我找《道诡异仙》在哪看
-```
-
-## 相关文档
-
-- 公开仓库只保留 skill 运行所需文件和项目说明。
-- 设计 spec、实现计划、私有扩展草案不随这个独立仓库一起发布。
+- `SKILL.md`：skill 的主入口和执行规则
+- `agents/openai.yaml`：界面展示名称、简短说明和默认提示
+- `references/request-schema.md`：如何理解用户需求
+- `references/response-contracts.md`：推荐、定位、二次筛选的回复格式
+- `references/source-route-taxonomy.md`：来源类型和边界说明
+- `references/platform-verification-notes.md`：起点和番茄的信息核验规则
+- `references/private-extension-roadmap.md`：后续私有扩展路线
 
 ## 后续路线
 
-后续如果继续做，建议按这个顺序扩展：
+后续可以按这个顺序继续扩展：
 
-1. `core finder`
-2. `local import / cleanup / EPUB`
-3. `personal library`
-4. `external tool routing`
+1. 本地 TXT 或 HTML 导入
+2. 文本清洗、分章和 EPUB 导出
+3. 个人书库、阅读状态、评分和笔记
+4. 与外部下载器或转换工具做显式路由
+
+这些都不属于当前 V1 的承诺范围。
 
 ## License
 
-This repository is released under the MIT License.
+MIT License

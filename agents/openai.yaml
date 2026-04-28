@@ -1,4 +1,4 @@
 interface:
-  display_name: "Novel Finder"
-  short_description: "Recommend and verify Qidian/Fanqie web novels"
-  default_prompt: "Use $novel-finder-skill to recommend or locate male-audience web novels, verify Qidian/Fanqie metadata, and return official entry points with route types."
+  display_name: "网文找书"
+  short_description: "推荐并核验起点/番茄男频网文"
+  default_prompt: "使用 $novel-finder-skill 推荐或定位男频网文，核验起点/番茄元信息，并返回官方入口和 route 类型。"

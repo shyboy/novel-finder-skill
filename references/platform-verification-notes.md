@@ -1,30 +1,32 @@
-# Platform Verification Notes
+# 平台核验规则
 
-Use this file when checking title, author, platform, and status online.
+用这个文件核验书名、作者、平台和状态。
 
-## Committed V1 platforms
+## V1 承诺平台
 
-- Qidian
-- Fanqie
+- 起点
+- 番茄
 
-## Verification order
+## 核验顺序
 
-1. Prefer the official platform page
-2. Confirm title and author together where possible
-3. Confirm completion status from the official page if visible
-4. If the platform page is ambiguous, ask the user to confirm among 2 to 3 candidates
+1. 优先找官方平台页。
+2. 尽量同时确认书名和作者。
+3. 如果官方页可见，确认连载或完结状态。
+4. 如果结果重名或不确定，列出 2 到 3 个候选，让用户确认。
 
-## Qidian notes
+## 起点核验
 
-- Prefer exact title plus author confirmation
-- Prefer the official book detail page over ranking or forum pages
+- 优先确认“书名 + 作者”同时匹配。
+- 官方书籍详情页优先于榜单页、论坛页、书单页。
+- 如果只能找到官方榜单或荣誉页，可以标注为“官方来源辅助确认”，但不要把不确定字段说死。
 
-## Fanqie notes
+## 番茄核验
 
-- Prefer the official book detail page
-- Treat summaries or reposted listings as lower confidence than the official page
+- 优先使用番茄官方书籍页。
+- 摘要页、转载页、聚合页的可信度低于官方页。
+- 状态或字数不确定时，明确标注待复核。
 
-## Ambiguity handling
+## 歧义处理
 
-- If two books share a title, do not guess
-- Present a short disambiguation list and ask the user to confirm
+- 两本书同名时不要猜。
+- 列出候选项，让用户补充作者、主角名、平台或题材。

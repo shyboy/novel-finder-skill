@@ -1,38 +1,40 @@
-# Request Schema
+# 请求归一化
 
-Use this file when normalizing a user request before searching.
+在正式搜索或推荐前，先把用户的自然语言需求归一化成稳定字段。
 
-## Supported intents
+## 支持的意图
 
-- `taste_recommendation`
-- `similar_recommendation`
-- `title_lookup`
-- `route_availability_check`
-- `refine_results`
+- `taste_recommendation`：按口味推荐
+- `similar_recommendation`：按参考作品找类似书
+- `title_lookup`：按书名定位官方入口
+- `route_availability_check`：判断某个来源是否可用
+- `refine_results`：基于上一轮结果继续收窄
 
-## Core normalized fields
+## 核心字段
 
-- `genre`
-- `tone`
-- `pacing`
-- `length`
-- `status`
-- `deal_breakers`
-- `reference_titles`
-- `platform_preference`
-- `discovery_bias`
+- `genre`：题材，例如仙侠、都市、玄幻、科幻、悬疑、历史、无限流、游戏文、创业文
+- `tone`：气质，例如诡异、压抑、轻松、吐槽、爽、克制、黑暗、群像、硬核
+- `pacing`：节奏，例如慢热、快节奏
+- `length`：篇幅，例如短篇、中篇、长篇
+- `status`：状态，例如连载、完结
+- `deal_breakers`：雷点，例如后宫、虐主、第一人称、感情线重、降智、烂尾风险
+- `reference_titles`：参考作品，例如《诡秘之主》《亏成首富从游戏开始》
+- `platform_preference`：平台偏好，例如起点、番茄
+- `discovery_bias`：推荐倾向，例如稳妥、发现感、平衡
 
-## Defaults
+## 默认值
 
-- audience: male-audience web novels
-- platforms: Qidian plus Fanqie
-- result count: 5
-- mix: 3 safer picks plus 2 discovery picks
+- 默认读者：男频网文读者
+- 默认平台：起点 + 番茄
+- 默认数量：5 本
+- 默认推荐策略：3 本稳妥 + 2 本发现感
 
-## Clarification gate
+## 追问条件
 
-Ask at most one focused follow-up question when:
+只有在这些情况下追问，而且最多追问 1 个问题：
 
-- the request has no genre and no anchor title
-- the constraints conflict
-- the request is too vague to rank candidates
+- 没有题材，也没有参考作品
+- 用户条件互相冲突
+- 请求太泛，无法排序候选书
+
+优先追问最能影响结果的问题，例如题材、参考作品、完结状态或明确雷点。

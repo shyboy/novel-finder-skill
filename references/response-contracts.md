@@ -1,23 +1,25 @@
-# Response Contracts
+# 回复格式
 
-Use this file when formatting user-visible responses.
+用这个文件组织用户可见的回答。
 
-## Recommendation response
+## 推荐回复
 
-Return 5 books by default. For each result include:
+默认返回 5 本。每本书包含：
 
-- title
-- author
-- platform
-- status
-- why it matches
-- one risk note
-- official entry URL
-- route type
+- 书名
+- 作者
+- 平台
+- 连载或完结状态
+- 为什么匹配
+- 一个风险提示
+- 官方入口链接
+- route 类型
 
-## Structured routing payload
+推荐理由要解释“为什么像”或“为什么适合”，不要只堆标签。
 
-Preserve this compact payload shape for downstream use:
+## 结构化路由字段
+
+为后续工具路由保留这组字段：
 
 - `title`
 - `author`
@@ -25,34 +27,42 @@ Preserve this compact payload shape for downstream use:
 - `status`
 - `official_url`
 - `route_type`
-- `platform_book_id` when available
+- `platform_book_id`，能确认时再填
 
-## Title lookup response
+## 书名定位回复
 
-Return:
+返回：
 
-- best confirmed match
-- author
-- platform
-- status
-- official entry URL
-- route type
+- 最可信的匹配结果
+- 作者
+- 平台
+- 连载或完结状态
+- 官方入口链接
+- route 类型
 
-If ambiguous, return 2 to 3 candidates and ask the user to confirm.
+如果书名有歧义，返回 2 到 3 个候选，让用户确认，不要猜。
 
-## Refinement response
+## 二次收窄回复
 
-When the user says things like "darker" or "completed only":
+当用户说“更黑一点”“只要完结”“别太番茄味”这类需求时：
 
-- keep the same task context
-- tighten the ranking
-- return a new short recommendation list
+- 保留上一轮任务上下文
+- 收紧排序或过滤条件
+- 返回新的短书单
 
-## Restricted or unavailable route response
+## 受限或不可用回复
 
-When the route is unavailable, preview-only, or restricted:
+当 route 是不可用、仅预览或受限时：
 
-- say what was confirmed
-- state the route type clearly
-- avoid implying full access
-- suggest the official reading entry point when one exists
+- 说明已经确认了什么
+- 明确给出 route 类型
+- 不暗示可以完整获取
+- 如果有官方阅读入口，优先建议官方入口
+
+## 混合越界请求
+
+如果用户同时提出平台越界和下载请求，例如“找晋江女频，还要下载 TXT”：
+
+- 先说明 V1 只覆盖起点和番茄男频网文
+- 再说明不提供绕过版权限制的下载路径
+- 最后给一个可继续的方向，例如“可以改成帮你找起点或番茄上的同类男频作品”

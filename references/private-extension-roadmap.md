@@ -1,22 +1,23 @@
-# Private Extension Roadmap
+# 私有扩展路线
 
-This file exists so the V1 core skill can reference future private workflows without promising them now.
+这个文件只用于说明未来方向，避免 V1 在找书阶段就承诺下载器、书库或导出能力。
 
-## Phase B
+## Phase B：本地导入和清洗
 
-- local TXT or HTML import
-- text cleanup
-- chapter detection
-- EPUB or TXT export
+- 导入用户自有 TXT 或 HTML
+- 文本清洗
+- 章节识别
+- EPUB 或 TXT 导出
 
-## Phase C
+## Phase C：个人书库
 
-- local personal library
-- reading status
-- ratings and notes
-- local reader routing
+- 本地书库记录
+- 阅读状态
+- 评分和笔记
+- 本地阅读器路由
 
-## Phase D
+## Phase D：外部工具路由
 
-- explicit handoff to external downloader or conversion tools
-- still keep downloader behavior outside the core finder path
+- 用户明确要求时，把书名、作者、平台、官方链接和书籍 ID 转成外部工具可用参数
+- 下载器行为仍然放在核心找书流程之外
+- 不把受限来源伪装成可自动处理来源

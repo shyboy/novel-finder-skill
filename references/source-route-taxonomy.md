@@ -1,31 +1,31 @@
-# Source Route Taxonomy
+# 来源 Route 分类
 
-Use this file when classifying how a found book can be described to the user.
+找到一本书后，用这个文件判断应该怎样向用户描述来源。
 
-## Route types
+## Route 类型
 
-- `official_reading`
-- `official_free_content`
-- `authorized_download`
-- `public_domain`
-- `user_owned_file`
-- `user_provided_allowed_url`
-- `partial_preview`
-- `unavailable`
-- `unsupported_restricted`
+- `official_reading`：官方阅读入口
+- `official_free_content`：官方免费内容
+- `authorized_download`：官方或授权下载
+- `public_domain`：公版或明确公开授权内容
+- `user_owned_file`：用户自己拥有的本地文件
+- `user_provided_allowed_url`：用户提供且允许处理的链接
+- `partial_preview`：只能预览部分内容
+- `unavailable`：没有确认到可用入口
+- `unsupported_restricted`：受限或不适合自动处理
 
-## Core-skill behavior
+## V1 行为
 
-- `official_reading`: return the official entry URL
-- `official_free_content`: note that the route may become processable in a future private extension
-- `authorized_download`: note that the route may become processable in a future private extension
-- `public_domain`: note that the route may become processable in a future private extension
-- `user_owned_file`: mention that local import is a future private-extension path
-- `user_provided_allowed_url`: mention that processing user-provided allowed URLs is a future private-extension path
-- `partial_preview`: label as preview-only
-- `unavailable`: say no usable route was confirmed
-- `unsupported_restricted`: explain that the route appears restricted or unsuitable for automatic handling
+- `official_reading`：返回官方入口链接
+- `official_free_content`：说明可读范围，后续私有扩展可考虑处理
+- `authorized_download`：说明这是未来扩展方向，V1 不执行下载
+- `public_domain`：说明这是未来扩展方向，V1 不处理导出
+- `user_owned_file`：说明本地导入是未来私有扩展能力
+- `user_provided_allowed_url`：说明用户授权链接处理是未来私有扩展能力
+- `partial_preview`：标记为仅预览
+- `unavailable`：说明未确认到可用入口
+- `unsupported_restricted`：说明来源受限或不适合自动处理
 
-## Hard rule
+## 硬规则
 
-Do not describe preview-only, restricted, or unavailable routes as full acquisition.
+不要把仅预览、受限或不可用来源描述成完整可获取。
