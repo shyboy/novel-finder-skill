@@ -1,0 +1,4 @@
+interface:
+  display_name: "Novel Finder"
+  short_description: "Recommend and verify Qidian/Fanqie web novels"
+  default_prompt: "Use $novel-finder-skill to recommend or locate male-audience web novels, verify Qidian/Fanqie metadata, and return official entry points with route types."
